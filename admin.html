@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — Daffodil Hostel Management System</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="loader-overlay"><div class="loader-ring"></div></div>
+<div class="toast-stack" id="toast-stack"></div>
+
+<div class="app-shell">
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <span class="brand-mark">DH</span>
+            <div>
+                <strong>Daffodil Hostel</strong>
+                <small>Management System</small>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                Dashboard
+            </a>
+            <a href="room-booking.html">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>
+                Room Booking
+            </a>
+            <a href="profile.html">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                My Profile
+            </a>
+            <div class="nav-label">Administration</div>
+            <a href="admin.html" class="active">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+                Admin Panel
+            </a>
+        </nav>
+        <div class="sidebar-foot">
+            <div class="sidebar-user">
+                <span class="avatar" id="sidebar-avatar">?</span>
+                <div>
+                    <strong id="sidebar-name">Loading...</strong>
+                    <span id="sidebar-role">Administrator</span>
+                </div>
+            </div>
+            <button class="btn-signout" id="signout-btn">Sign Out</button>
+        </div>
+    </aside>
+
+    <div class="main-area">
+        <header class="topbar">
+            <div style="display:flex;align-items:center;gap:14px;">
+                <button class="menu-toggle" onclick="toggleSidebar()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+                </button>
+                <div class="topbar-title">
+                    <h2>Admin Panel</h2>
+                    <span>Manage rooms, residents and hostel notices</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="content">
+            <div class="empty-state" id="access-denied" style="display:none;padding-top:80px;">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.9" y1="4.9" x2="19.1" y2="19.1"/></svg>
+                <p>This area is restricted to hostel administrators.</p>
+            </div>
+
+            <div id="admin-body" style="display:none;">
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        </div>
+                        <strong id="stat-total-students">0</strong>
+                        <span>Total Residents</span>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+                        </div>
+                        <strong id="stat-total-rooms">0</strong>
+                        <span>Total Rooms</span>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                        </div>
+                        <strong id="stat-occupied-seats">0</strong>
+                        <span>Seats Occupied</span>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        </div>
+                        <strong id="stat-free-seats">0</strong>
+                        <span>Seats Available</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <div>
+                            <h3>Add New Room</h3>
+                            <p>Create a room students can book from the room booking page</p>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <form id="room-form">
+                            <div class="form-grid">
+                                <div class="field">
+                                    <label>Room Label</label>
+                                    <input type="text" id="room-label-input" required placeholder="e.g. Block A - 204">
+                                </div>
+                                <div class="field">
+                                    <label>Block</label>
+                                    <input type="text" id="room-block-input" required placeholder="e.g. Block A">
+                                </div>
+                                <div class="field">
+                                    <label>Capacity</label>
+                                    <input type="number" id="room-capacity-input" required min="1" value="4">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Add Room</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <div>
+                            <h3>Rooms</h3>
+                            <p>All hostel rooms currently in the system</p>
+                        </div>
+                    </div>
+                    <div class="card-body table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>Label</th><th>Block</th><th>Capacity</th><th>Occupied</th><th>Status</th><th></th></tr>
+                            </thead>
+                            <tbody id="room-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <div>
+                            <h3>Post a Notice</h3>
+                            <p>Notices appear instantly on every student dashboard</p>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <form id="notice-form">
+                            <div class="field">
+                                <label>Title</label>
+                                <input type="text" id="notice-title-input" required placeholder="e.g. Water Supply Maintenance">
+                            </div>
+                            <div class="field">
+                                <label>Message</label>
+                                <textarea id="notice-message-input" required placeholder="Write the notice details here"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Publish Notice</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <div>
+                            <h3>Residents</h3>
+                            <p>Every student registered on the platform</p>
+                        </div>
+                    </div>
+                    <div class="card-body table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>Name</th><th>Email</th><th>Department</th><th>Room</th><th>Status</th></tr>
+                            </thead>
+                            <tbody id="student-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
