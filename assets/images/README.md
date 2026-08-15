@@ -1,0 +1,1 @@
+Drop your hostel photo here and name it `hostel-hero.jpg`. It's used as the background image on the left panel of the login and forgot password pages. Until you add one, the panel falls back to a solid warm background so nothing looks broken.

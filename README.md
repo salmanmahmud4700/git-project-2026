@@ -1,4 +1,4 @@
-# Daffodil Hostel Management System
+A hostel web app built for Daffodil International University, developed by Mohammad Salman.
 
 A simple, clean hostel management web app built for Daffodil International University residents. Students can sign up, sign in with email/password or Google, book a room, keep their profile updated, and see hostel notices as soon as they're posted. Hostel admins get their own panel to add rooms, publish notices, and keep an eye on who's staying where.
 
